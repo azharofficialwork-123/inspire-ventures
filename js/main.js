@@ -1,52 +1,11 @@
-const menu = document.querySelector('.menu');
-const mobile = document.querySelector('.mobile-links');
-
-if (menu && mobile) {
-  menu.addEventListener('click', () => {
-    const isOpen = mobile.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(isOpen));
-    menu.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    menu.textContent = isOpen ? '×' : '☰';
-  });
-  mobile.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    mobile.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-label', 'Open navigation menu');
-    menu.textContent = '☰';
-  }));
-}
-
-document.querySelectorAll('[data-year]').forEach(el => {
-  el.textContent = new Date().getFullYear();
+document.addEventListener('DOMContentLoaded',()=>{
+ const menu=document.querySelector('.menu-btn'),links=document.querySelector('.navlinks');if(menu&&links)menu.addEventListener('click',()=>{links.classList.toggle('open');menu.setAttribute('aria-expanded',links.classList.contains('open')?'true':'false')});
+ const path=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===path)a.classList.add('active')});
+ document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+ const top=document.querySelector('.backtop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',scrollY>500));top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))}
+ document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+ document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('.gallery-item').forEach(i=>i.classList.toggle('hidden',f!=='all'&&i.dataset.category!==f))}));
+ const launch=document.querySelector('.chat-launch'),box=document.querySelector('.chatbox');if(launch&&box){launch.addEventListener('click',()=>box.classList.toggle('open'));document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>{const topic=b.dataset.chat;const msg=encodeURIComponent('Hello INSPIRE VENTURES, I would like to enquire about '+topic+'. Please guide me.');const area=box.querySelector('.chat-body');area.innerHTML='<div class="bubble">Thank you! We can help you with '+topic+'. Choose email to send your enquiry.</div><div class="chat-options"><a class="btn btn-primary" href="mailto:inspireventures.pk@gmail.com?subject=Website%20Enquiry&body='+msg+'">Continue by email →</a><button type="button" onclick="document.querySelector(\'.chatbox\').classList.remove(\'open\')">Close</button></div>'}))}
+ const form=document.querySelector('#inquiry-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nPhone: '+d.get('phone')+'\nService: '+d.get('service')+'\nMessage: '+d.get('message'));location.href='mailto:inspireventures.pk@gmail.com?subject='+encodeURIComponent('Website Enquiry - INSPIRE VENTURES')+'&body='+body});
 });
-
-function sendInquiry(event) {
-  event.preventDefault();
-  const form = new FormData(event.target);
-  const subject = encodeURIComponent(form.get('subject') || 'Website Inquiry');
-  const body = encodeURIComponent(
-    `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nPhone: ${form.get('phone') || ''}\n\n${form.get('message')}`
-  );
-  window.location.href = `mailto:azhar.inspireventures@gmail.com?subject=${subject}&body=${body}`;
-}
-
-// The homepage uses .top-bar; inner pages use .topbar. Handle both safely.
-const topBar = document.querySelector('.top-bar, .topbar');
-const mainHeader = document.querySelector('.header');
-let lastScrollTop = 0;
-if (topBar && mainHeader) {
-  window.addEventListener('scroll', () => {
-    const current = window.pageYOffset || document.documentElement.scrollTop;
-    if (current <= 10) {
-      topBar.classList.remove('hide');
-      mainHeader.classList.remove('header-up');
-    } else if (current > lastScrollTop) {
-      topBar.classList.add('hide');
-      mainHeader.classList.add('header-up');
-    } else {
-      topBar.classList.remove('hide');
-      mainHeader.classList.remove('header-up');
-    }
-    lastScrollTop = current;
-  }, { passive: true });
-}
