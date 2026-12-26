@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://inspireventures.pk/</loc>
-  </url>
-
+  <url><loc>https://inspireventures.pk/</loc></url>
+  <url><loc>https://inspireventures.pk/about.html</loc></url>
+  <url><loc>https://inspireventures.pk/services.html</loc></url>
+  <url><loc>https://inspireventures.pk/projects.html</loc></url>
+  <url><loc>https://inspireventures.pk/gallery.html</loc></url>
+  <url><loc>https://inspireventures.pk/faq.html</loc></url>
+  <url><loc>https://inspireventures.pk/contact.html</loc></url>
+  <url><loc>https://inspireventures.pk/privacy.html</loc></url>
+  <url><loc>https://inspireventures.pk/terms.html</loc></url>
 </urlset>

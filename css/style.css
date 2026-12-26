@@ -396,3 +396,35 @@ section{padding:95px 0}.soft{background:var(--soft)}.section-head{max-width:740p
     gap: 12px;
   }
 }
+
+
+/* INSPIRE VENTURES website refinement */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#064f9f;padding:10px 14px;border-radius:8px;box-shadow:var(--shadow)}
+.skip-link:focus{top:12px}
+.brand .company-name{display:flex;flex-direction:column;line-height:1.15}
+.brand .company-name small{font-size:10px;font-weight:650;color:#718096;letter-spacing:.1px;margin-top:4px}
+.header{position:sticky;top:0}
+.mobile-links{z-index:55}
+.mobile-links a{font-weight:750;color:#30445d}
+.mobile-links a:hover{color:var(--blue)}
+.legal-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 0;border-top:1px solid rgba(255,255,255,.10);font-size:12px;color:#a9bdd4}
+.legal-links a:hover{color:#fff}
+.legal-content{max-width:900px}
+.legal-content h2{font-size:23px;letter-spacing:-.5px;margin:30px 0 10px}
+.legal-content p{color:#53657c;margin:0 0 16px}
+.legal-content a{color:var(--blue);text-decoration:underline}
+.faq-list{max-width:900px}
+.faq-list details{border:1px solid var(--line);border-radius:15px;padding:19px 22px;margin:0 0 13px;background:#fff;box-shadow:0 8px 24px rgba(4,25,55,.035)}
+.faq-list summary{cursor:pointer;font-weight:800;color:var(--ink);list-style:none;padding-right:25px;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:'+';position:absolute;right:0;top:-4px;color:var(--blue);font-size:23px}
+.faq-list details[open] summary:after{content:'−'}
+.faq-list details p{color:var(--muted);margin:13px 0 0}
+.faq-cta{margin-top:38px;padding:32px;border-radius:22px;background:var(--soft);text-align:center;border:1px solid var(--line)}
+.faq-cta h2{font-size:30px}
+.faq-cta p{color:var(--muted);margin-bottom:5px}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:60;background:#16a765;color:#fff;padding:13px 18px;border-radius:999px;font-size:13px;font-weight:850;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.whatsapp:hover{transform:translateY(-3px);background:#128b55}
+:focus-visible{outline:3px solid #52b7ff;outline-offset:3px}
+@media(max-width:950px){.mobile-links.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 4%;flex-direction:column;gap:15px;box-shadow:0 20px 30px rgba(0,0,0,.08)}}
+@media(max-width:620px){.brand{font-size:15px}.brand img{width:40px;height:40px}.brand .company-name small{font-size:9px}.legal-links{gap:13px}.whatsapp{right:14px;bottom:14px;padding:11px 15px}}
